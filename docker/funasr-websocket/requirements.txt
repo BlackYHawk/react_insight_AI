@@ -1,0 +1,6 @@
+# FunASR WebSocket Server Requirements
+websockets>=11.0.0
+numpy>=1.21.0
+soundfile>=0.12.0
+librosa>=0.9.0
+asyncio-mqtt>=0.13.0

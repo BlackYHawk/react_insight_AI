@@ -2,6 +2,7 @@ import UIKit
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
+import Bugly
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -17,6 +18,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     let delegate = ReactNativeDelegate()
     let factory = RCTReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
+
+    // 初始化Bugly崩溃监控
+    // 第一个参数为App ID，第二个参数为配置项，第三个参数为调试模式开关
+    Bugly.start(withAppId: "60d0fb4ea5", config: BuglyConfig.config { config in
+      config.debugMode = true
+      config.blockDetectEnableOverlap = false
+    })
 
     reactNativeDelegate = delegate
     reactNativeFactory = factory

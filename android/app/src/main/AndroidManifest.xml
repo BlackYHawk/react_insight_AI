@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
       android:name=".MainApplication"
@@ -11,6 +12,23 @@
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="${usesCleartextTraffic}"
       android:supportsRtl="true">
+
+      <!-- Bugly Meta配置 -->
+      <meta-data
+        android:name="BUGLY_APP_ID"
+        android:value="${BUGLY_APP_ID}" />
+      <meta-data
+        android:name="BUGLY_APP_KEY"
+        android:value="${BUGLY_APP_KEY}" />
+      <meta-data
+        android:name="BUGLY_CHANNEL"
+        android:value="${BUGLY_CHANNEL}" />
+      <meta-data
+        android:name="BUGLY_VERSION_NAME"
+        android:value="${BUGLY_VERSION_NAME}" />
+      <meta-data
+        android:name="BUGLY_VERSION_CODE"
+        android:value="${BUGLY_VERSION_CODE}" />
       <activity
         android:name=".MainActivity"
         android:label="@string/app_name"

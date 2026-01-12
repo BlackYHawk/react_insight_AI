@@ -1,0 +1,28 @@
+{
+  "modelName": "funasr-quantized-int8",
+  "format": "onnx",
+  "quantization": "int8",
+  "size": "~30-50MB",
+  "language": "Chinese (Mandarin)",
+  "sampleRate": 16000,
+  "channels": 1,
+  "bitsPerSample": 16,
+  "maxAudioLength": 300,
+  "performance": {
+    "startupTime": "<2s",
+    "inferenceTime": "<500ms for 5s audio",
+    "accuracy": ">90%",
+    "memoryUsage": "<100MB peak"
+  },
+  "platforms": {
+    "ios": ["arm64-v8a", "armeabi-v7a"],
+    "android": ["arm64-v8a", "armeabi-v7a", "x86_64"]
+  },
+  "features": [
+    "Real-time transcription",
+    "Offline processing",
+    "Chinese language support",
+    "Confidence scoring",
+    "Voice activity detection"
+  ]
+}

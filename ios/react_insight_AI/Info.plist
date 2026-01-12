@@ -34,6 +34,14 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+
+	<!-- Bugly配置 -->
+	<key>BUGLY_APP_ID</key>
+	<string>60d0fb4ea5</string>
+	<key>BUGLY_APP_KEY</key>
+	<string>3ad6157b-9314-4d86-9c79-0901eac510a0</string>
+	<key>BUGLY_CHANNEL</key>
+	<string>bugly_channel</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>UILaunchStoryboardName</key>

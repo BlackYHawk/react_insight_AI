@@ -1,0 +1,72 @@
+# Source code (only publish built artifacts if needed)
+src/
+tests/
+specs/
+
+# Development files
+.eslintignore
+.eslintrc.js
+.prettierignore
+.prettierrc.js
+jest.config.js
+detox.config.js
+
+# React Native specific
+ios/Pods/
+android/app/build/
+android/.gradle/
+*.jsbundle
+
+# Dependencies (should be installed via npm/yarn)
+node_modules/
+
+# Version control
+.git/
+.gitignore
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache directories
+.npm/
+.eslintcache
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Package manager files (keep these if publishing to npm)
+# package-lock.json
+# yarn.lock
+
+# Coverage reports
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Temporary files
+*.tmp
+*.temp
+
+# Testing
+__tests__/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx

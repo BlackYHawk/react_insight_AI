@@ -1,0 +1,22 @@
+{
+  "category": "Uncategorized",
+  "description": "把 FunASR 官方 Docker 镜像跑在本地（同一手机或同一局域网），RN 端用 WebSocket 送 PCM 音频流，服务端实时返回文本。",
+  "title": "Integrate local FunASR WebSocket speech-to-text streaming",
+  "images": [],
+  "imagePaths": [],
+  "textFilePaths": [],
+  "skipTests": true,
+  "model": "opus",
+  "thinkingLevel": "none",
+  "branchName": "001-plan-voice-management",
+  "priority": 2,
+  "planningMode": "skip",
+  "requirePlanApproval": false,
+  "dependencies": [],
+  "titleGenerating": false,
+  "status": "waiting_approval",
+  "id": "feature-1767231127040-hwd5si2yf",
+  "startedAt": "2026-01-01T01:32:40.573Z",
+  "updatedAt": "2026-01-01T01:43:20.577Z",
+  "justFinishedAt": "2026-01-01T01:43:20.577Z"
+}

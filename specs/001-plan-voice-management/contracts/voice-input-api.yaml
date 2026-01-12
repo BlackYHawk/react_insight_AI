@@ -1,0 +1,311 @@
+openapi: 3.0.3
+info:
+  title: Voice Input API
+  version: 1.0.0
+  description: API for voice-to-text transcription and parsing in React Native app
+
+paths:
+  /voice/initialize:
+    post:
+      summary: Initialize voice recognition engine
+      description: Load FunASR model and prepare for transcription
+      responses:
+        '200':
+          description: Model initialized successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  modelLoaded:
+                    type: boolean
+                  initializationTime:
+                    type: number
+                    description: Time in milliseconds
+                  memoryUsage:
+                    type: number
+                    description: Memory usage in MB
+        '500':
+          description: Failed to initialize model
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /voice/start:
+    post:
+      summary: Start voice recording
+      description: Begin capturing audio for transcription
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                language:
+                  type: string
+                  enum: [zh-CN, zh-TW]
+                  default: zh-CN
+                  description: Chinese language variant
+                sampleRate:
+                  type: integer
+                  default: 16000
+                  description: Audio sample rate in Hz
+      responses:
+        '200':
+          description: Recording started
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  sessionId:
+                    type: string
+                    format: uuid
+                  recordingDuration:
+                    type: integer
+                    description: Maximum recording duration in seconds
+        '400':
+          description: Invalid parameters
+        '503':
+          description: Voice engine not initialized
+
+  /voice/stop:
+    post:
+      summary: Stop recording and transcribe
+      description: Stop audio capture and run transcription with FunASR
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionId:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Transcription complete
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  transcription:
+                    type: string
+                  confidence:
+                    type: number
+                    minimum: 0
+                    maximum: 1
+                  duration:
+                    type: integer
+                    description: Audio duration in milliseconds
+                  entities:
+                    type: object
+                    properties:
+                      timeRanges:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ExtractedTimeRange'
+                      tags:
+                        type: array
+                        items:
+                          type: string
+                      locations:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ExtractedLocation'
+        '400':
+          description: Invalid session or parameters
+        '422':
+          description: Transcription failed
+
+  /voice/cancel:
+    post:
+      summary: Cancel recording
+      description: Cancel current recording without transcription
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionId:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Recording cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+
+  /voice/parse:
+    post:
+      summary: Parse transcribed text
+      description: Extract time ranges, tags, and locations from transcribed text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  description: Transcribed text to parse
+                  minLength: 1
+                  maxLength: 1000
+                context:
+                  type: object
+                  properties:
+                    currentTime:
+                      type: string
+                      format: date-time
+                      description: Current time for relative date parsing
+      responses:
+        '200':
+          description: Parsing complete
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  content:
+                    type: string
+                    description: Cleaned content without time/location
+                  timeRanges:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExtractedTimeRange'
+                  tags:
+                    type: array
+                    items:
+                      type: string
+                  locations:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExtractedLocation'
+                  rawEntities:
+                    type: array
+                    description: All detected entities before parsing
+
+  /voice/status:
+    get:
+      summary: Get voice engine status
+      description: Check current status of voice recognition engine
+      responses:
+        '200':
+          description: Status retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  initialized:
+                    type: boolean
+                  modelLoaded:
+                    type: boolean
+                  recording:
+                    type: boolean
+                  currentSession:
+                    type: string
+                    format: uuid
+                    nullable: true
+                  availableLanguages:
+                    type: array
+                    items:
+                      type: string
+
+components:
+  schemas:
+    ExtractedTimeRange:
+      type: object
+      properties:
+        startTime:
+          type: string
+          format: date-time
+          description: Parsed start time in UTC
+        endTime:
+          type: string
+          format: date-time
+          nullable: true
+          description: Parsed end time in UTC (null if not specified)
+        originalText:
+          type: string
+          description: Original text that was parsed
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Confidence in time parsing
+
+    ExtractedLocation:
+      type: object
+      properties:
+        name:
+          type: string
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+        address:
+          type: string
+          nullable: true
+        originalText:
+          type: string
+          description: Original location text
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+
+    VoiceError:
+      type: object
+      properties:
+        code:
+          type: string
+          enum:
+            - ENGINE_NOT_INITIALIZED
+            - RECORDING_FAILED
+            - TRANSCRIPTION_FAILED
+            - PARSING_FAILED
+            - LOW_CONFIDENCE
+        message:
+          type: string
+        details:
+          type: object
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        details:
+          type: object
+
+  responses:
+    VoiceEngineError:
+      description: Voice engine error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/VoiceError'

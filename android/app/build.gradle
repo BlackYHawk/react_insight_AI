@@ -84,27 +84,41 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+
+        // Bugly配置
+        manifestPlaceholders = [
+            BUGLY_APP_ID: "c60c1e1270", // TODO: 替换为你的Bugly App ID
+            BUGLY_APP_KEY: "8c0946aa-820b-4312-8a73-505a58235b2e", // TODO: 替换为你的Bugly App Key（iOS使用）
+            BUGLY_CHANNEL: "bugly_channel",
+            BUGLY_VERSION_NAME: "1.0",
+            BUGLY_VERSION_CODE: "1"
+        ]
     }
     signingConfigs {
-        debug {
-            storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+        release {
+            storeFile file('hawk.jks')
+            storePassword 'love125'
+            keyAlias 'hawk'
+            keyPassword 'love125'
         }
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+}
+
+// Configure JVM toolchain to resolve Kotlin-Java compatibility
+kotlin {
+    jvmToolchain(17)
 }
 
 dependencies {
@@ -116,4 +130,7 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    // Bugly崩溃监控SDK
+    implementation 'com.tencent.bugly:crashreport:4.1.9'
 }
